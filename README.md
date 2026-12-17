@@ -2,16 +2,82 @@
 
 A mobile-first university prototype for practicing Nonviolent Communication. In **A Shared Kitchen**, learners respond to an everyday conflict, explore feelings and needs, build a request and review their own statement.
 
-## Run locally
+## Start NVC Practice on Windows
 
-Use Node.js 22.12 or newer in the 22.x line, or a newer LTS release with npm. From the project folder run
+You need a web browser such as Edge, Node.js and the project files. You'll need an internet connection for the first setup. You can skip Git and VS Code if you just want to run the app.
 
-```sh
-npm install
-npm run dev
+### 1. Install Node.js once
+
+1. Open the [official Node.js download page](https://nodejs.org/en/download).
+2. Choose the **LTS** release for **Windows** and download the **Windows Installer (.msi)**. Choose **x64** for most Intel or AMD PCs, or **ARM64** for a Windows on Arm device.
+3. Run the downloaded installer. Keep the default options, including **npm** and **Add to PATH**. You can skip the optional tools for native modules.
+4. Finish the installation. If you already had a terminal or VS Code open, close and reopen it so it can find Node.js.
+
+### 2. Get the project files
+
+If you already have the project folder, skip to step 3.
+
+1. Open [NVC_Prototype on GitHub](https://github.com/AlyssaSmt/NVC_Prototype).
+2. Select **Code** → **Download ZIP**.
+3. In File Explorer, right-click the downloaded ZIP, choose **Extract All** and select **Extract**.
+4. Open the extracted folder. Go inside any nested project folder until you see `package.json`, `package-lock.json`, `index.html` and the `src` folder together.
+
+### 3. Open a terminal in the project folder
+
+In File Explorer, open the folder containing `package.json`. Click the address bar, type `cmd` and press **Enter**. A Command Prompt will open in that folder.
+
+If you already have the project open in VS Code, you can use **Terminal** → **New Terminal** instead. The commands below work in both Command Prompt and PowerShell.
+
+Run each line separately by pressing **Enter** after it.
+
+```powershell
+node -v
+npm.cmd -v
 ```
 
-Open the local address printed by Vite. In Windows PowerShell, use `npm.cmd` if script execution is restricted. Run `npm run build` for production output in `dist/` and `npm run preview` to serve that build.
+Both commands should print version numbers. If you already have Node.js, use version 22.12 or later in the 22.x line, or a newer LTS release.
+
+### 4. Install the project dependencies
+
+```powershell
+npm.cmd ci
+```
+
+Wait until the prompt returns. This installs React, Vite and the other packages listed in the project's lockfile into `node_modules`. You only need to repeat this step if the dependencies change or you remove that folder.
+
+### 5. Start the app
+
+```powershell
+npm.cmd run dev
+```
+
+Keep the terminal open. Find the line labelled **Local** and copy its address into your browser. It's usually [http://localhost:5173/](http://localhost:5173/). If the terminal shows a different port, use the address it prints.
+
+You should see the NVC Practice introduction or, if you've already finished or skipped it, the Home screen.
+
+### Stop and start again
+
+To stop the app, press **Ctrl+C** in the terminal. If asked to terminate the batch job, confirm it. Next time, open a terminal in the same project folder and run only `npm.cmd run dev`. Open the **Local** address again.
+
+### Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| Windows can't find `node` or `npm.cmd` | Reopen the terminal after installation. If that doesn't help, rerun the Node.js installer and check that npm and PATH are enabled. |
+| PowerShell says `npm.ps1` cannot be loaded | Use `npm.cmd` exactly as shown above. You can keep your PowerShell settings. |
+| npm can't find `package.json` or the lockfile | Run `dir` and check for both files. If they're missing, repeat step 3 in the extracted folder that contains them. |
+| The browser can't connect | Check that the terminal is still running Vite and use the exact **Local** address. Opening `index.html` directly won't start the app. |
+
+### Optional production preview
+
+Stop the development server first. Run the following commands in order to build the app into `dist/` and preview it locally.
+
+```powershell
+npm.cmd run build
+npm.cmd run preview
+```
+
+Open the **Local** address printed by the preview command.
 
 ## Project map
 
