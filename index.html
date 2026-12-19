@@ -1,12 +1,25 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>NVC Practice</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NVC Practice</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./css/style.css">
+  <script defer src="./js/content/guide.js"></script>
+  <script defer src="./js/content/levels.js"></script>
+  <script defer src="./js/storage.js"></script>
+  <script defer src="./js/navigation.js"></script>
+  <script defer src="./js/levels.js"></script>
+  <script defer src="./js/journal.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <p hidden role="alert">Storage unavailable. Changes may be lost on refresh.</p>
+    <main class="stack" tabindex="-1"><noscript>Enable JavaScript to practice NVC.</noscript></main>
+    <nav aria-label="Main" hidden></nav>
+    <dialog aria-labelledby="modal-title"></dialog>
+  </div>
+</body>
 </html>

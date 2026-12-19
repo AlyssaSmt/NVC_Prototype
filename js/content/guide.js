@@ -1,4 +1,4 @@
-{
+const guide = {
   "intro": "Nonviolent Communication (NVC) helps you say what matters to you and listen for what matters to others.",
   "process": "Explore a short conflict, try each step and review your own words. Pause anytime or change your answers as you go.",
   "steps": [

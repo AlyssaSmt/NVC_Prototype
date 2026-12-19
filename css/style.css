@@ -108,3 +108,12 @@ nav button { flex: 1; font-size: .8rem; color: #555; padding: 8px 2px }
 nav svg { width: 22px; display: block; margin: 0 auto 4px; stroke: currentColor; fill: none; stroke-width: 1.8 }
 nav [aria-current] { color: #161616; background: #eee }
 html { scroll-padding-bottom: 90px }
+
+[hidden] { display: none }
+.art { object-fit: contain; aspect-ratio: 340 / 226 }
+.large { font-size: 115% }
+.large body { font-size: 1rem }
+input[type=checkbox] { width: 28px; min-height: 28px; accent-color: #292929 }
+.entry { white-space: pre-wrap; overflow-wrap: anywhere }
+main > input, textarea { min-width: 0; width: 100% }
+.choice[aria-pressed=true]:focus-visible { outline-offset: 4px; outline-width: 3px }

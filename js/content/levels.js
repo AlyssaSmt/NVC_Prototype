@@ -1,4 +1,4 @@
-[
+const levels = [
   {
     "id": "kitchen",
     "title": "A Shared Kitchen",
