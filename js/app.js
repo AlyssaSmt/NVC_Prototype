@@ -77,7 +77,7 @@ const screens = {
   Basics: onboarding,
   Practice: onboarding,
   Home: home,
-  Learn: () => '<small>Everyday conflicts</small><h1>Choose a level</h1>' + levels.map(card).join(''),
+  Learn: worldMap,
   Library: () => `<h1>Library</h1>
     <input type="search" placeholder="Search NVC topics" aria-label="Search NVC topics">
     <div class="stack" id="results">${libraryResults()}</div>`,
@@ -90,33 +90,17 @@ const screens = {
   Settings: () => `${button('← Back', 'go', '', 'Progress')}<h1>Settings</h1>
     <label class="row panel">Larger text <input type="checkbox" id="large" ${settings.largeText ? 'checked' : ''}></label>`,
   Journal: journalScreen,
-  Intro: () => `<div class="row">${button('← Back', 'go', '', 'Learn')}<small>${level.category}</small></div>
-    ${illustration('kitchen')}<h1>${level.title}</h1>
-    <small>${level.duration} · ${level.difficulty}</small>
-    <p>${level.description}</p><h2>Learning objective</h2><p>${level.objective}</p>
-    ${button('Start Level', 'start', 'primary')}`,
-  Lesson: lesson,
-  Complete: () => {
-    const next = levels[levels.indexOf(level) + 1]
-    return `${illustration()}<h1>Level complete!</h1>
-      <p>You practiced all four steps in ${level.title}.</p>
-      <h2>Learning objective</h2><p>${level.objective}</p>${progressPanel()}
-      ${button('Return to Home', 'go', 'primary', 'Home')}
-      ${button('Repeat Level', 'start', 'secondary')}
-      ${next ? button('Next Level', 'open', 'secondary', next.id) : ''}
-      ${button('Any thoughts? · Journal', 'journal', 'secondary')}`
-  }
+  Lesson: lesson
 }
 
 // Delegate clicks so controls on newly rendered screens work immediately.
 const actions = {
   go, onboard, journal: openJournal, addEntry,
-  open: openLevel, start: startLevel, finish: finishLevel,
+  open: openLevel, start: startLevel, finish: () => finishLevel(true),
   pause: pauseLesson, restart: confirmRestart, close: () => dialog.close(),
   play: togglePlayback, replay: replayScene, hint: showHint,
-  advance, edit: index => changeStep(Number(index), true),
-  check: () => showFeedback(true), retry: () => showFeedback(false),
-  select: selectAnswer, piece: changePieces
+  advance, back, select: selectAnswer, feedback: showFeedback,
+  skip: () => finishLevel(false), edit: changeStep
 }
 
 document.addEventListener('click', event => {
@@ -129,6 +113,7 @@ main.addEventListener('input', ({target}) => {
     searchQuery = target.value
     document.querySelector('#results').innerHTML = libraryResults()
   }
+  if (target.id === 'scale') setScale(target)
   if (target.id === 'reflection') updateSession({reflection: target.value})
   if (target.id === 'draft') saveDraft(target.value)
   if (target.id === 'large') {

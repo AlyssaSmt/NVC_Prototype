@@ -21,7 +21,11 @@ const guide = {
         "Angry": "You feel a strong surge of irritation.",
         "Sad": "You feel low or heavy.",
         "Worried": "You feel uneasy about what might happen.",
-        "Confused": "You feel unsure how to make sense of things."
+        "Confused": "You feel unsure how to make sense of things.",
+        "Overwhelmed": "More is happening than you feel able to handle.",
+        "Calm": "You feel steady and at ease.",
+        "Hopeful": "You see a possibility for things to go well.",
+        "Relieved": "A worry or tension has eased."
       },
       "feedback": "Different people can feel different things in the same situation. Several emotions can coexist. Which one feels strongest for you?"
     },
@@ -37,7 +41,9 @@ const guide = {
         "Rest": "Having time to recover.",
         "Respect": "Being treated with dignity.",
         "Reliability": "Being able to count on an agreement.",
-        "Understanding": "Having your experience heard and understood."
+        "Understanding": "Having your experience heard and understood.",
+        "Support": "Having help when something is difficult.",
+        "Fairness": "Having everyone’s needs taken into account."
       },
       "feedback": "Several needs can matter at once. Imagine one of your chosen needs being met. How might that change the way you feel?"
     },
@@ -46,11 +52,50 @@ const guide = {
       "topic": "Requests vs. demands",
       "about": "Ask for a specific, doable action and say when. A genuine request leaves space for a no or a different suggestion.",
       "question": "How could you express a clear request?",
-      "hint": "Start with an invitation, add the action and finish with a time.",
-      "incomplete": "Add the remaining pieces so the other person knows what you’re asking and when.",
-      "revise": "Try opening with a question. Move the action before the time so the request is easy to follow.",
-      "feedback": "The specific action and clear timeframe make this doable. It stays a request when you’re willing to hear “no” and explore alternatives. Insisting on a yes would make it a demand."
+      "hint": "Look for a specific action and a time. Could the other person say no or propose a different plan?"
     }
   ],
-  "reflection": "How could you apply what you learned to your own everyday life?"
+  "reflection": "How could you apply what you learned to your own everyday life?",
+  "scales": [
+    "Very negative",
+    "Negative",
+    "Neutral",
+    "Positive",
+    "Very positive"
+  ],
+  "feelingOrder": [
+    [
+      "Overwhelmed",
+      "Angry"
+    ],
+    [
+      "Frustrated",
+      "Disappointed"
+    ],
+    [
+      "Calm",
+      "Confused"
+    ],
+    [
+      "Hopeful",
+      "Calm"
+    ],
+    [
+      "Relieved",
+      "Hopeful"
+    ]
+  ],
+  "needSuggestions": {
+    "Frustrated": "Cooperation",
+    "Disappointed": "Reliability",
+    "Angry": "Fairness",
+    "Sad": "Understanding",
+    "Worried": "Support",
+    "Confused": "Understanding",
+    "Overwhelmed": "Rest",
+    "Calm": "Respect",
+    "Hopeful": "Cooperation",
+    "Relieved": "Support"
+  },
+  "requestNote": "A request leaves room for a no or a different suggestion."
 }

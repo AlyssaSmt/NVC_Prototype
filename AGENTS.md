@@ -12,8 +12,8 @@
 
 - Explain observations using visible or audible facts. Treat feelings and needs as open choices. Allow retries without penalties.
 - Preserve other answers on edits and confirm before restarting. Ensure requests allow disagreement.
-- Keep layouts grayscale and scrollable. Use native buttons, visible keyboard focus, text alternatives and large targets. Support keyboard reordering and Escape in dialogs.
+- Keep the pastel blue wireframe layouts scrollable. Use native buttons, visible keyboard focus, text alternatives and large targets. Support keyboard operation of the scale, chips and cards. Allow Escape in dialogs.
 
 ## Verification
 
-Open index.html directly and check a repository subdirectory deployment. Check assets, console errors and horizontal overflow at 390 × 844, 320 px wide and desktop. Check onboarding and skip, all feedback branches, multi-selection, request corrections, review edits, pause and refresh, restart confirmation, library search, journal drafts and entries, settings and repeat completion. Confirm completed ids count once. Distinguish automated browser checks from manual usability tests.
+Open index.html directly and check a repository subdirectory deployment. Check assets, console errors and horizontal overflow at 390 × 844, 320 px wide and desktop. Check onboarding and skip, all feedback branches, multi-selection, the emotional scale, request corrections, map unlocks, reflection saving and skipping, review edits, pause and refresh, restart confirmation, library search, journal drafts and entries, settings and repeat completion. Confirm completed ids count once. Distinguish automated browser checks from manual usability tests.

@@ -25,10 +25,15 @@ function saveDraft(text) {
   main.querySelector('[data-action="addEntry"]').disabled = !text.trim()
 }
 
+function saveEntry(text) {
+  journal.entries.unshift({ date: Date.now(), text: text.trim() })
+  writeStorage(journalKey, journal)
+}
+
 function addEntry() {
   if (!journal.draft.trim()) return
-  journal.entries.unshift({ date: Date.now(), text: journal.draft.trim() })
+  const text = journal.draft
   journal.draft = ''
-  writeStorage(journalKey, journal)
+  saveEntry(text)
   go('Journal')
 }

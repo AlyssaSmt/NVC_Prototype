@@ -34,9 +34,10 @@ function go(destination) {
   if (dialog.open) dialog.close()
   stopPlayback()
   page = destination
+  main.classList.toggle('learning', page === 'Lesson')
   main.innerHTML = screens[page]()
   if (page === 'Journal') main.querySelector('#draft').value = journal.draft
-  if (page === 'Lesson' && session().screen === 'review') {
+  if (page === 'Lesson' && session().screen === 'reflection') {
     main.querySelector('#reflection').value = session().reflection
   }
   if (page === 'Library') main.querySelector('input').value = searchQuery
@@ -49,7 +50,8 @@ function go(destination) {
   window.scrollTo(0, 0)
 }
 
-function showDialog(title, body) {
+function showDialog(title, body, style = '') {
+  dialog.className = style
   clearTimeout(playTimer)
   dialog.innerHTML = `<div class="stack"><h2 id="modal-title">${title}</h2>${body}</div>`
   if (!dialog.open) dialog.showModal()
